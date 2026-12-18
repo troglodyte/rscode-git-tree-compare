@@ -25,6 +25,23 @@ describe('package.json activation', () => {
     });
 });
 
+describe('package.json item menus', () => {
+    it('declares no action both inline and in the right-click menu for the same items', () => {
+        // RSCode adds inline actions to the right-click menu, so declaring a command in
+        // both places shows it twice there.
+        const itemMenu = (contributes as { menus: Record<string, readonly { command?: string; when?: string; group?: string }[]> })
+            .menus['view/item/context'];
+        const isInline = (group: string | undefined) => group?.startsWith('inline') ?? false;
+        const inlineActions = new Set(itemMenu.filter(({ group }) => isInline(group)).map(({ command, when }) => `${command}|${when}`));
+        const duplicatedActions = itemMenu
+            .filter(({ group }) => !isInline(group))
+            .map(({ command, when }) => `${command}|${when}`)
+            .filter((action) => inlineActions.has(action));
+
+        expect(duplicatedActions).toEqual([]);
+    });
+});
+
 describe('package.json when clauses', () => {
     it('has no when clause that reads config.*', () => {
         expect(whenClauses.filter((clause) => clause.includes('config.'))).toEqual([]);

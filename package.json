@@ -552,30 +552,6 @@
                     "group": "inline"
                 },
                 {
-                    "command": "gitTreeCompare.openChanges",
-                    "when": "view == gitTreeCompare && viewItem == file && !gitTreeCompare.cfg.gitTreeCompare.openChanges",
-                    "group": "1_open"
-                },
-                {
-                    "command": "gitTreeCompare.openFile",
-                    "when": "view == gitTreeCompare && viewItem == file && gitTreeCompare.cfg.gitTreeCompare.openChanges",
-                    "group": "1_open"
-                },
-                {
-                    "command": "gitTreeCompare.discardChanges",
-                    "when": "view == gitTreeCompare && viewItem == file",
-                    "group": "2_discard"
-                },
-                {
-                    "command": "gitTreeCompare.discardChanges",
-                    "when": "view == gitTreeCompare && viewItem == folder",
-                    "group": "2_discard"
-                },
-                {
-                    "command": "gitTreeCompare.discardAllChanges",
-                    "when": "view == gitTreeCompare && viewItem == ref"
-                },
-                {
                     "command": "gitTreeCompare.changeRepository",
                     "when": "view == gitTreeCompare && viewItem == ref && !gitTreeCompare.showRepositoryNodes && gitOpenRepositoryCount != 1"
                 },
@@ -585,28 +561,8 @@
                 },
                 {
                     "command": "gitTreeCompare.changeBase",
-                    "when": "view == gitTreeCompare && viewItem == ref"
-                },
-                {
-                    "command": "gitTreeCompare.changeBase",
                     "when": "view == gitTreeCompare && viewItem == ref",
                     "group": "inline"
-                },
-                {
-                    "command": "gitTreeCompare.openAllChanges",
-                    "when": "view == gitTreeCompare && viewItem == ref"
-                },
-                {
-                    "command": "gitTreeCompare.openAllChanges",
-                    "when": "view == gitTreeCompare && viewItem == folder"
-                },
-                {
-                    "command": "gitTreeCompare.openChangedFiles",
-                    "when": "view == gitTreeCompare && viewItem == ref"
-                },
-                {
-                    "command": "gitTreeCompare.openChangedFiles",
-                    "when": "view == gitTreeCompare && viewItem == folder"
                 },
                 {
                     "command": "gitTreeCompare.openAllChanges",
