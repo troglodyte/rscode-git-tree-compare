@@ -19,6 +19,12 @@ const collectWhenClauses = (node: unknown): readonly string[] => {
 const contributes = (manifest as { contributes: unknown }).contributes;
 const whenClauses = collectWhenClauses(contributes);
 
+describe('package.json activation', () => {
+    it('activates at startup, since the view stays hidden until activate() sets its context keys', () => {
+        expect((manifest as { activationEvents?: unknown }).activationEvents).toContain('onStartupFinished');
+    });
+});
+
 describe('package.json when clauses', () => {
     it('has no when clause that reads config.*', () => {
         expect(whenClauses.filter((clause) => clause.includes('config.'))).toEqual([]);
