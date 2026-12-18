@@ -19,6 +19,15 @@ const collectWhenClauses = (node: unknown): readonly string[] => {
 const contributes = (manifest as { contributes: unknown }).contributes;
 const whenClauses = collectWhenClauses(contributes);
 
+describe('package.json removed features', () => {
+    it('has no GitHub pull request comparison or its API client', () => {
+        const manifestText = readFileSync(join(__dirname, '..', 'package.json'), 'utf8');
+
+        expect(manifestText).not.toContain('compareGitHubPullRequest');
+        expect(manifestText).not.toContain('@octokit/rest');
+    });
+});
+
 describe('package.json activation', () => {
     it('activates at startup, since the view stays hidden until activate() sets its context keys', () => {
         expect((manifest as { activationEvents?: unknown }).activationEvents).toContain('onStartupFinished');
@@ -58,7 +67,7 @@ describe('package.json title menu', () => {
         const moreActionCommands = menus['gitTreeCompare.moreActions'].map(({ command, submenu }) => command ?? submenu);
 
         expect(moreActionCommands).toEqual(expect.arrayContaining([
-            'gitTreeCompare.compareGitHubPullRequest', 'gitTreeCompare.changeBase', 'gitTreeCompare.searchChanges',
+            'gitTreeCompare.changeBase', 'gitTreeCompare.changeWorktree', 'gitTreeCompare.searchChanges',
             'gitTreeCompare.switchToFullDiff', 'gitTreeCompare.showCheckboxes', 'gitTreeCompare.viewAndSort',
         ]));
     });

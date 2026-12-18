@@ -85,11 +85,6 @@ export function activate(context: ExtensionContext) {
             provider!.promptChangeBase(node);
         });
     });
-    commands.registerCommand(NAMESPACE + '.compareGitHubPullRequest', node => {
-        runAfterInit(() => {
-            provider!.compareGitHubPullRequest(node);
-        });
-    });
     commands.registerCommand(NAMESPACE + '.refresh', node => {
         runAfterInit(() => {
             provider!.manualRefresh(node);

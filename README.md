@@ -9,13 +9,12 @@ It is a fork of [Git Tree Compare](https://github.com/letmaik/vscode-git-tree-co
 - **The panel shows up in RSCode.** RSCode cannot evaluate `config.*` conditions, which hid the whole view; the extension now mirrors those settings into context keys itself.
 - **Open All Changes opens one diff tab per file.** RSCode has no multi-file diff editor. Above 20 files it asks before opening the tabs.
 - **New icon.** Plain "GTC" initials.
+- **No GitHub pull request comparison.** To compare against a remote branch, use **Change Base…** and pick it, for example `origin/master`.
 - **Licence-clean bundle.** The encoding detector `jschardet` is upgraded to its 0BSD release.
 
 ## Features
 
 - Working tree comparison against any chosen branch, tag, or commit
-
-- Compare GitHub Pull Requests
 
 - Switch between tree and list view
 
@@ -49,22 +48,6 @@ If you use [git worktrees](https://git-scm.com/docs/git-worktree), you can switc
 The worktree does not have to be part of your workspace, as long as git reports it as a linked worktree of the current repository.
 
 When the view shows a node per repository (`multiRepositoryView` with more than one repository in the workspace), use **Change Worktree...** from a repository node's context menu. Each repository node keeps its place in the tree and shows the selected worktree, with the worktree name next to the repository name.
-
-## Compare GitHub Pull Requests
-
-You can quickly view GitHub PR changes directly in VS Code using the **Compare GitHub Pull Request** command:
-
-1. Click the "..." menu button in the Git Tree Compare view title bar
-2. Select **Compare GitHub Pull Request...**
-3. Enter the GitHub PR URL (e.g., `https://github.com/owner/repo/pull/123`)
-4. Authenticate with GitHub if prompted (uses VS Code's built-in GitHub authentication)
-5. The extension will:
-   - Fetch the PR's head commit
-   - Checkout the PR branch as `pr/<number>/<headOwner>/<headRefName>`
-   - Compare it against the PR's base branch
-   - Display all changes in the tree view
-
-This feature works with both PRs from the same repository and PRs from forks.
 
 ## Commits panel
 

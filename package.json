@@ -238,12 +238,6 @@
                 "category": "Git Tree Compare"
             },
             {
-                "command": "gitTreeCompare.compareGitHubPullRequest",
-                "title": "Compare GitHub Pull Request...",
-                "icon": "$(github)",
-                "category": "Git Tree Compare"
-            },
-            {
                 "command": "gitTreeCompare.sortByName",
                 "title": "Sort by Name",
                 "category": "Git Tree Compare",
@@ -455,10 +449,6 @@
                     "when": "view == gitTreeCompare && viewItem == repo"
                 },
                 {
-                    "command": "gitTreeCompare.compareGitHubPullRequest",
-                    "when": "view == gitTreeCompare && viewItem == repo"
-                },
-                {
                     "command": "gitTreeCompare.searchChanges",
                     "when": "view == gitTreeCompare && viewItem == repo"
                 },
@@ -566,11 +556,6 @@
                 },
                 {
                     "command": "gitTreeCompare.changeBase",
-                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
-                    "group": "1_state"
-                },
-                {
-                    "command": "gitTreeCompare.compareGitHubPullRequest",
                     "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
                     "group": "1_state"
                 },
@@ -805,7 +790,6 @@
         "webpack-cli": "^4.2.0"
     },
     "dependencies": {
-        "@octokit/rest": "^22.0.1",
         "@vscode/iconv-lite-umd": "0.7.0",
         "byline": "^5.0.0",
         "file-type": "^7.2.0",
