@@ -5,3 +5,7 @@ src/
 .gitignore
 tsconfig.json
 webpack.config.js
+docs/
+vitest.config.mts
+src/**/*.test.ts
+.superpowers/

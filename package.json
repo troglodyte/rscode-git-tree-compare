@@ -56,14 +56,14 @@
                 {
                     "id": "gitTreeCompare",
                     "name": "none",
-                    "when": "config.git.enabled",
+                    "when": "gitTreeCompare.cfg.git.enabled",
                     "icon": "./resources/logo.svg",
                     "initialSize": 3
                 },
                 {
                     "id": "gitTreeCompareCommits",
                     "name": "Commits",
-                    "when": "config.git.enabled && gitOpenRepositoryCount != 0 && config.gitTreeCompare.showCommitsPanel",
+                    "when": "gitTreeCompare.cfg.git.enabled && gitOpenRepositoryCount != 0 && gitTreeCompare.cfg.gitTreeCompare.showCommitsPanel",
                     "icon": "./resources/logo.svg",
                     "initialSize": 1
                 }
@@ -73,17 +73,17 @@
             {
                 "view": "gitTreeCompare",
                 "contents": "Git is not installed, or not found on the PATH.\n[Show Source Control](command:workbench.view.scm)",
-                "when": "config.git.enabled && git.missing"
+                "when": "gitTreeCompare.cfg.git.enabled && git.missing"
             },
             {
                 "view": "gitTreeCompare",
                 "contents": "In order to compare against a branch, open a folder containing a git repository.\n[Open Folder](command:vscode.openFolder)",
-                "when": "config.git.enabled && !git.missing && git.state == initialized && gitOpenRepositoryCount == 0 && workbenchState == empty"
+                "when": "gitTreeCompare.cfg.git.enabled && !git.missing && git.state == initialized && gitOpenRepositoryCount == 0 && workbenchState == empty"
             },
             {
                 "view": "gitTreeCompare",
                 "contents": "No git repository found in the open folders.\nIf you expected one, check the Source Control view: the repository may be closed, or blocked as unsafe.\n[Show Source Control](command:workbench.view.scm)",
-                "when": "config.git.enabled && !git.missing && git.state == initialized && gitOpenRepositoryCount == 0 && workbenchState != empty"
+                "when": "gitTreeCompare.cfg.git.enabled && !git.missing && git.state == initialized && gitOpenRepositoryCount == 0 && workbenchState != empty"
             }
         ],
         "commands": [
@@ -301,15 +301,15 @@
             "commandPalette": [
                 {
                     "command": "gitTreeCompare.commits.selectAll",
-                    "when": "config.gitTreeCompare.showCommitsPanel"
+                    "when": "gitTreeCompare.cfg.gitTreeCompare.showCommitsPanel"
                 },
                 {
                     "command": "gitTreeCompare.commits.deselectAll",
-                    "when": "config.gitTreeCompare.showCommitsPanel"
+                    "when": "gitTreeCompare.cfg.gitTreeCompare.showCommitsPanel"
                 },
                 {
                     "command": "gitTreeCompare.commits.refresh",
-                    "when": "config.gitTreeCompare.showCommitsPanel"
+                    "when": "gitTreeCompare.cfg.gitTreeCompare.showCommitsPanel"
                 }
             ],
             "gitTreeCompare.viewAndSort": [
@@ -400,32 +400,32 @@
                 },
                 {
                     "command": "gitTreeCompare.switchToFullDiff",
-                    "when": "view == gitTreeCompare && config.gitTreeCompare.diffMode == merge",
+                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.diffMode == merge",
                     "group": "3_options"
                 },
                 {
                     "command": "gitTreeCompare.switchToMergeDiff",
-                    "when": "view == gitTreeCompare && config.gitTreeCompare.diffMode == full",
+                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.diffMode == full",
                     "group": "3_options"
                 },
                 {
                     "command": "gitTreeCompare.showCheckboxes",
-                    "when": "view == gitTreeCompare && !config.gitTreeCompare.showCheckboxes",
+                    "when": "view == gitTreeCompare && !gitTreeCompare.cfg.gitTreeCompare.showCheckboxes",
                     "group": "3_options"
                 },
                 {
                     "command": "gitTreeCompare.hideCheckboxes",
-                    "when": "view == gitTreeCompare && config.gitTreeCompare.showCheckboxes",
+                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.showCheckboxes",
                     "group": "3_options"
                 },
                 {
                     "command": "gitTreeCompare.hideCheckedInTree",
-                    "when": "view == gitTreeCompare && config.gitTreeCompare.showCheckboxes && !gitTreeCompare.hideCheckedFiles",
+                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.showCheckboxes && !gitTreeCompare.hideCheckedFiles",
                     "group": "navigation@0"
                 },
                 {
                     "command": "gitTreeCompare.showCheckedInTree",
-                    "when": "view == gitTreeCompare && config.gitTreeCompare.showCheckboxes && gitTreeCompare.hideCheckedFiles",
+                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.showCheckboxes && gitTreeCompare.hideCheckedFiles",
                     "group": "navigation@0"
                 },
                 {
@@ -528,12 +528,12 @@
                 },
                 {
                     "command": "gitTreeCompare.openChanges",
-                    "when": "view == gitTreeCompare && viewItem == file && !config.gitTreeCompare.openChanges",
+                    "when": "view == gitTreeCompare && viewItem == file && !gitTreeCompare.cfg.gitTreeCompare.openChanges",
                     "group": "inline"
                 },
                 {
                     "command": "gitTreeCompare.openFile",
-                    "when": "view == gitTreeCompare && viewItem == file && config.gitTreeCompare.openChanges",
+                    "when": "view == gitTreeCompare && viewItem == file && gitTreeCompare.cfg.gitTreeCompare.openChanges",
                     "group": "inline"
                 },
                 {
@@ -553,12 +553,12 @@
                 },
                 {
                     "command": "gitTreeCompare.openChanges",
-                    "when": "view == gitTreeCompare && viewItem == file && !config.gitTreeCompare.openChanges",
+                    "when": "view == gitTreeCompare && viewItem == file && !gitTreeCompare.cfg.gitTreeCompare.openChanges",
                     "group": "1_open"
                 },
                 {
                     "command": "gitTreeCompare.openFile",
-                    "when": "view == gitTreeCompare && viewItem == file && config.gitTreeCompare.openChanges",
+                    "when": "view == gitTreeCompare && viewItem == file && gitTreeCompare.cfg.gitTreeCompare.openChanges",
                     "group": "1_open"
                 },
                 {
@@ -630,11 +630,11 @@
                 },
                 {
                     "command": "gitTreeCompare.switchToFullDiff",
-                    "when": "view == gitTreeCompare && viewItem == ref && config.gitTreeCompare.diffMode == merge"
+                    "when": "view == gitTreeCompare && viewItem == ref && gitTreeCompare.cfg.gitTreeCompare.diffMode == merge"
                 },
                 {
                     "command": "gitTreeCompare.switchToMergeDiff",
-                    "when": "view == gitTreeCompare && viewItem == ref && config.gitTreeCompare.diffMode == full"
+                    "when": "view == gitTreeCompare && viewItem == ref && gitTreeCompare.cfg.gitTreeCompare.diffMode == full"
                 },
                 {
                     "command": "gitTreeCompare.copyPath",
@@ -653,7 +653,7 @@
                 },
                 {
                     "command": "gitTreeCompare.openChangesWithDifftool",
-                    "when": "view == gitTreeCompare && viewItem == file && config.gitTreeCompare.openChangesWithDifftool",
+                    "when": "view == gitTreeCompare && viewItem == file && gitTreeCompare.cfg.gitTreeCompare.openChangesWithDifftool",
                     "group": "1_open"
                 }
             ]
@@ -820,17 +820,19 @@
         "vscode:prepublish": "webpack --mode production",
         "compile": "webpack --mode none",
         "watch": "webpack --mode none --watch --env development",
-        "test-compile": "tsc -p ./"
+        "test-compile": "tsc -p ./",
+        "test": "vitest run"
     },
     "devDependencies": {
         "@types/byline": "4.2.31",
         "@types/file-type": "^5.2.1",
-        "@types/node": "^13.5.0",
+        "@types/node": "^22.20.8",
         "@types/vscode": "^1.108.0",
         "@types/which": "^1.0.28",
         "@vscode/vsce": "^2.20.1",
         "ts-loader": "^9.2.6",
-        "typescript": "^4.4.3",
+        "typescript": "^5.9.3",
+        "vitest": "^3.2.7",
         "webpack": "^5.112.0",
         "webpack-cli": "^4.2.0"
     },

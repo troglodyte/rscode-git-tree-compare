@@ -1,6 +1,7 @@
 import { ExtensionContext, window, Disposable, commands, extensions, workspace } from 'vscode';
 
 import { NAMESPACE } from './constants'
+import { affectsMirroredSetting, contextKeyEntries } from './contextKeys';
 import { GitTreeCompareProvider } from './treeProvider';
 import { CommitsTreeProvider } from './commitsProvider';
 import { createGit } from './gitHelper';
@@ -13,6 +14,18 @@ export function activate(context: ExtensionContext) {
 
     const outputChannel = window.createOutputChannel('Git Tree Compare');
     disposables.push(outputChannel);
+
+    const syncConfigContextKeys = () => {
+        for (const { key, value } of contextKeyEntries((setting) => workspace.getConfiguration().get(setting))) {
+            commands.executeCommand('setContext', key, value);
+        }
+    };
+    syncConfigContextKeys();
+    disposables.push(workspace.onDidChangeConfiguration(e => {
+        if (affectsMirroredSetting((setting) => e.affectsConfiguration(setting))) {
+            syncConfigContextKeys();
+        }
+    }));
 
     const gitExt = extensions.getExtension<GitExtension>('vscode.git')!.exports;
     const gitApi = gitExt.getAPI(1);

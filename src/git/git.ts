@@ -587,7 +587,7 @@ export class Git {
 			GIT_PAGER: 'cat'
 		});
 
-		if (options.cwd) {
+		if (typeof options.cwd === 'string' && options.cwd) {
 			options.cwd = sanitizePath(options.cwd);
 		}
 
