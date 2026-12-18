@@ -216,6 +216,12 @@
                 "category": "Git Tree Compare"
             },
             {
+                "command": "gitTreeCompare.expandAll",
+                "title": "Expand All",
+                "icon": "$(expand-all)",
+                "category": "Git Tree Compare"
+            },
+            {
                 "command": "gitTreeCompare.filterFiles",
                 "title": "Filter Files",
                 "icon": "$(filter)",
@@ -391,6 +397,11 @@
                     "command": "gitTreeCompare.collapseAll",
                     "when": "view == gitTreeCompare",
                     "group": "navigation@6"
+                },
+                {
+                    "command": "gitTreeCompare.expandAll",
+                    "when": "view == gitTreeCompare",
+                    "group": "navigation@7"
                 },
                 {
                     "command": "gitTreeCompare.commits.selectAll",

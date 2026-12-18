@@ -10,6 +10,7 @@ import { TreeDataProvider, TreeItem, TreeItemCollapsibleState,
          FileDecorationProvider, FileDecoration, ProviderResult, ThemeColor } from 'vscode'
 import { NAMESPACE } from './constants'
 import { needsOpenAllConfirmation } from './openAll';
+import { DEFAULT_FOLDER_EXPANSION, FolderExpansion, folderItemOverride, forceFolders } from './folderExpansion';
 import { Repository, Git } from './git/git'
 import { Ref, RefType } from './git/api/git'
 import { anyEvent, filterEvent, eventToPromise } from './git/util'
@@ -725,7 +726,7 @@ export class GitTreeCompareProvider implements TreeDataProvider<Element>, Dispos
     // Incremented on each "Collapse All". Changing folder ids makes VS Code
     // apply their collapsed state instead of restoring their previous state.
     // The ref keeps its stable id and remains expanded.
-    private collapseGeneration = 0;
+    private folderExpansion: FolderExpansion = DEFAULT_FOLDER_EXPANSION;
 
     // Other
     private readonly disposables: Disposable[] = [];
@@ -1770,9 +1771,14 @@ export class GitTreeCompareProvider implements TreeDataProvider<Element>, Dispos
             }
         }
         const item = toTreeItem(element, this.openChangesOnSelect, this.iconsMinimal, this.iconStyle, this.showCollapsed, this.viewAsList, this.showDiffStats, checkboxState, this.asAbsolutePath);
-        if (this.collapseGeneration > 0 && element instanceof FolderElement) {
-            item.collapsibleState = TreeItemCollapsibleState.Collapsed;
-            item.id = getElementId(element) + '#c' + this.collapseGeneration;
+        const folderOverride = element instanceof FolderElement
+            ? folderItemOverride(this.folderExpansion, getElementId(element))
+            : undefined;
+        if (folderOverride) {
+            item.collapsibleState = folderOverride.collapsed
+                ? TreeItemCollapsibleState.Collapsed
+                : TreeItemCollapsibleState.Expanded;
+            item.id = folderOverride.id;
         }
         return item;
     }
@@ -2688,7 +2694,12 @@ export class GitTreeCompareProvider implements TreeDataProvider<Element>, Dispos
     }
 
     async collapseAll() {
-        this.collapseGeneration++;
+        this.folderExpansion = forceFolders(this.folderExpansion, 'collapsed');
+        this.fireTreeDataChange();
+    }
+
+    async expandAll() {
+        this.folderExpansion = forceFolders(this.folderExpansion, 'expanded');
         this.fireTreeDataChange();
     }
 

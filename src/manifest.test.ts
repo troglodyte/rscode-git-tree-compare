@@ -62,6 +62,16 @@ describe('package.json title menu', () => {
         expect(overflowEntries).toEqual([]);
     });
 
+    it('offers Expand All as a title button beside Collapse All', () => {
+        const titleButtonCommands = menus['view/title']
+            .filter(({ when, group }) => when === 'view == gitTreeCompare' && (group ?? '').startsWith('navigation'))
+            .map(({ command }) => command);
+        const commandDeclarations = (contributes as { commands: readonly { command: string; icon?: string }[] }).commands;
+
+        expect(titleButtonCommands).toEqual(expect.arrayContaining(['gitTreeCompare.collapseAll', 'gitTreeCompare.expandAll']));
+        expect(commandDeclarations).toContainEqual(expect.objectContaining({ command: 'gitTreeCompare.expandAll', icon: '$(expand-all)' }));
+    });
+
     it('offers the former overflow actions from a More Actions title button', () => {
         expect(menus['view/title']).toContainEqual(expect.objectContaining({ submenu: 'gitTreeCompare.moreActions', when: 'view == gitTreeCompare' }));
         const moreActionCommands = menus['gitTreeCompare.moreActions'].map(({ command, submenu }) => command ?? submenu);

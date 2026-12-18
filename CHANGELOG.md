@@ -6,6 +6,7 @@ First release of the RSCode fork, based on upstream 1.21.0 plus its unreleased c
 * Open All Changes opens one diff tab per file, asking first above 20 files
 * New "GTC" initials icon in place of the Christmas tree
 * Upgrade `jschardet` to 4.x (0BSD licence)
+* Add an Expand All button beside Collapse All
 * Remove Compare GitHub Pull Request and its `@octokit/rest` dependency; compare against a remote branch with Change Base instead
 
 ## Unreleased
