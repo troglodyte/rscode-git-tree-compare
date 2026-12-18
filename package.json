@@ -1,13 +1,13 @@
 {
-    "name": "git-tree-compare",
-    "displayName": "Git Tree Compare",
-    "description": "Diff your worktree against a branch, tag, or commit in a tree -- especially useful for pull request preparation or merge preview",
-    "version": "1.21.0",
+    "name": "rscode-git-tree-compare",
+    "displayName": "Git Tree Compare for RSCode",
+    "description": "Compare your working tree or worktree against a branch in a folder tree. Built for RSCode.",
+    "version": "0.1.0",
     "author": {
         "name": "Maik Riechert",
         "url": "https://github.com/letmaik"
     },
-    "publisher": "letmaik",
+    "publisher": "troglodyte",
     "license": "MIT",
     "icon": "resources/logo.png",
     "categories": [
@@ -21,13 +21,13 @@
         "branch"
     ],
     "bugs": {
-        "url": "https://github.com/letmaik/vscode-git-tree-compare/issues"
+        "url": "https://github.com/troglodyte/rscode-git-tree-compare/issues"
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/letmaik/vscode-git-tree-compare.git"
+        "url": "https://github.com/troglodyte/rscode-git-tree-compare.git"
     },
-    "homepage": "https://github.com/letmaik/vscode-git-tree-compare",
+    "homepage": "https://github.com/troglodyte/rscode-git-tree-compare",
     "engines": {
         "vscode": "^1.108.0"
     },

@@ -1,3 +1,12 @@
+## 0.1.0 (Git Tree Compare for RSCode)
+
+First release of the RSCode fork, based on upstream 1.21.0 plus its unreleased changes below.
+
+* The panel and its menu items appear in RSCode: settings read in `when` clauses are mirrored into context keys
+* Open All Changes opens one diff tab per file, asking first above 20 files
+* New "GTC" initials icon in place of the Christmas tree
+* Upgrade `jschardet` to 4.x (0BSD licence)
+
 ## Unreleased
 
 * Remember the tree/list view mode across restarts via the new `viewMode` setting [#162](https://github.com/letmaik/vscode-git-tree-compare/issues/162)

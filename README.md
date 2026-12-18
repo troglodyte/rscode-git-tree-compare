@@ -1,12 +1,15 @@
-# Git Tree Compare
+# Git Tree Compare for RSCode
 
-This [Visual Studio Code](https://code.visualstudio.com/) extension helps you compare your working tree against a branch, tag, or commit in a natural **folder tree structure** or a flat list.
+This extension shows every file your branch or worktree changed against a branch, tag, or commit, in a **folder tree** or a flat list, and opens each change as a diff. It is built for RSCode and may not behave as expected in other editors.
 
-It is perfect for keeping an eye on what your pull request will look like, a **pull request preview** one could say. You don't have to leave your editor at all anymore!
+It is a fork of [Git Tree Compare](https://github.com/letmaik/vscode-git-tree-compare) by Maik Riechert, released under the MIT licence. All of its features come from the original; this fork only makes them work in RSCode.
 
-In bigger projects with many files it also provides **context**, it gives you a quick way to figure out which of those files you have been working on in your feature branch. This comes in handy when you work on several branches in parallel, or simply when you forgot where you left off the following day.
+## Differences from the original
 
-<img src="screenshots/main.png" alt="Screenshot of Git Tree Compare view" width="243" />
+- **The panel shows up in RSCode.** RSCode cannot evaluate `config.*` conditions, which hid the whole view; the extension now mirrors those settings into context keys itself.
+- **Open All Changes opens one diff tab per file.** RSCode has no multi-file diff editor. Above 20 files it asks before opening the tabs.
+- **New icon.** Plain "GTC" initials.
+- **Licence-clean bundle.** The encoding detector `jschardet` is upgraded to its 0BSD release.
 
 ## Features
 
@@ -38,8 +41,6 @@ In bigger projects with many files it also provides **context**, it gives you a 
 ## Location
 
 By default, the tree view is located in its own container accessible from the activity bar on the left. However, it can be freely moved to any other location like Source Control or Explorer by dragging and dropping.
-
-<img src="screenshots/move-view.gif" alt="Moving of Git Tree Compare view between containers" width="256" />
 
 ## Git worktrees
 
