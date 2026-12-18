@@ -9,3 +9,4 @@ docs/
 vitest.config.mts
 src/**/*.test.ts
 .superpowers/
+screenshots/
