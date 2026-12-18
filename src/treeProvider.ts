@@ -9,6 +9,7 @@ import { TreeDataProvider, TreeItem, TreeItemCollapsibleState,
          TabInputTextDiff, Range, TextEditorRevealType,
          FileDecorationProvider, FileDecoration, ProviderResult, ThemeColor } from 'vscode'
 import { NAMESPACE } from './constants'
+import { needsOpenAllConfirmation } from './openAll';
 import { Repository, Git } from './git/git'
 import { Ref, RefType } from './git/api/git'
 import { anyEvent, filterEvent, eventToPromise } from './git/util'
@@ -1805,7 +1806,7 @@ export class GitTreeCompareProvider implements TreeDataProvider<Element>, Dispos
                         break;
                     }
                 }
-                if (!allChecked) break;
+                if (!allChecked) { break; }
             }
         }
 
@@ -2335,32 +2336,25 @@ export class GitTreeCompareProvider implements TreeDataProvider<Element>, Dispos
             return;
         }
         const withinFolder = entry instanceof FolderElement ? entry.dstAbsPath : undefined;
-        const resources: [Uri, Uri | undefined, Uri | undefined][] = [];
-        const { leftRef, rightRef } = comparison.getDiffEndpoints();
-
-        for (const file of comparison.iterFiles(withinFolder)) {
-            const right = rightRef === null
-                ? Uri.file(file.dstAbsPath)
-                : this.gitApi.toGitUri(Uri.file(file.dstAbsPath), rightRef);
-            const left = this.gitApi.toGitUri(Uri.file(file.srcAbsPath), leftRef);
-
-            if (file.status === 'A' || file.status === 'U') {
-                resources.push([right, undefined, right]);
-            } else if (file.status === 'D') {
-                resources.push([Uri.file(file.srcAbsPath), left, undefined]);
-            } else {
-                resources.push([right, left, right]);
+        const files = [...comparison.iterFiles(withinFolder)];
+        if (files.length === 0) {
+            return;
+        }
+        if (needsOpenAllConfirmation(files.length)) {
+            const answer = await window.showWarningMessage(`Open ${files.length} diff tabs?`, { modal: true }, 'Open');
+            if (answer !== 'Open') {
+                return;
             }
         }
 
-        if (resources.length > 0) {
-            try {
-                await commands.executeCommand('vscode.changes', `Changes against ${comparison.baseRef}`, resources);
-            } catch (e: any) {
-                const msg = 'Opening all changes failed';
-                this.log(msg, e);
-                window.showErrorMessage(`${msg}: ${e.message}`);
+        try {
+            for (const file of files) {
+                await this.doOpenChanges(comparison, file.srcAbsPath, file.dstAbsPath, file.status, { preview: false });
             }
+        } catch (e: any) {
+            const msg = 'Opening all changes failed';
+            this.log(msg, e);
+            window.showErrorMessage(`${msg}: ${e.message}`);
         }
     }
 
