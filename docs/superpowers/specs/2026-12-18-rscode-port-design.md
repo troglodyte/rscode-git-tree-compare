@@ -89,6 +89,14 @@ The original panel never appeared because its view is gated on `config.git.enabl
 - The GitHub pull request comparison is kept and checked by hand during verification; if
   interactive sign-in fails in RSCode it is hidden rather than fixed.
 
+## Changes after hand-testing in RSCode (2026-12-18)
+
+- Activation on `onStartupFinished`: the view was hidden behind context keys only `activate()` sets.
+- Right-click entries that duplicate inline actions removed: RSCode shows inline actions in the right-click menu.
+- Title overflow actions moved into a `…` More Actions submenu button: RSCode draws no overflow menu.
+- The GitHub pull request comparison was removed at the user's request; Change Base with a remote branch
+  (for example `origin/master`) covers comparing against a remote, on Bitbucket as well as GitHub.
+
 ## Left to the builder
 
 - Exact context key names and where the configuration listener lives.

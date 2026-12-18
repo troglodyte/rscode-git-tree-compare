@@ -9,6 +9,8 @@ It is a fork of [Git Tree Compare](https://github.com/letmaik/vscode-git-tree-co
 - **The panel shows up in RSCode.** RSCode cannot evaluate `config.*` conditions, which hid the whole view; the extension now mirrors those settings into context keys itself.
 - **Open All Changes opens one diff tab per file.** RSCode has no multi-file diff editor. Above 20 files it asks before opening the tabs.
 - **New icon.** Plain "GTC" initials.
+- **Title-bar actions live under a **…** (More Actions) button.** RSCode draws no overflow menu in view title bars, so Change Base, Change Worktree, Search Changes, the diff mode and checkbox toggles and View & Sort sit in this submenu.
+- **Right-click menus list each action once.** RSCode also shows a row's inline buttons in its right-click menu, so the duplicate entries are gone.
 - **No GitHub pull request comparison.** To compare against a remote branch, use **Change Base…** and pick it, for example `origin/master`.
 - **Licence-clean bundle.** The encoding detector `jschardet` is upgraded to its 0BSD release.
 
@@ -22,7 +24,7 @@ It is a fork of [Git Tree Compare](https://github.com/letmaik/vscode-git-tree-co
 
 - Open Changes or Open File
 
-- Open all changes at once in VS Code's multi-file diff editor
+- Open all changes at once, one diff tab per file
 
 - Discard Changes
 
@@ -43,7 +45,7 @@ By default, the tree view is located in its own container accessible from the ac
 
 ## Git worktrees
 
-If you use [git worktrees](https://git-scm.com/docs/git-worktree), you can switch the tree view to another linked worktree with **Change Worktree...** from the view title bar. To return to your workspace checkout, use **Switch to Working Tree**. It appears as a dedicated button whenever you're viewing a different worktree, and as the first option in the **Change Worktree...** menu.
+If you use [git worktrees](https://git-scm.com/docs/git-worktree), you can switch the tree view to another linked worktree with **Change Worktree...** from the **…** (More Actions) button in the view title bar. To return to your workspace checkout, use **Switch to Working Tree**. It appears as a dedicated button whenever you're viewing a different worktree, and as the first option in the **Change Worktree...** menu.
 
 The worktree does not have to be part of your workspace, as long as git reports it as a linked worktree of the current repository.
 
