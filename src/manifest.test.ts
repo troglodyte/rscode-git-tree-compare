@@ -42,6 +42,28 @@ describe('package.json item menus', () => {
     });
 });
 
+describe('package.json title menu', () => {
+    type MenuEntry = { command?: string; submenu?: string; when?: string; group?: string };
+    const menus = (contributes as { menus: Record<string, readonly MenuEntry[]> }).menus;
+
+    it('puts every main-view title action in the navigation group, since RSCode draws no overflow menu', () => {
+        const overflowEntries = menus['view/title'].filter(({ when, group }) =>
+            /view == gitTreeCompare(?!\w)/.test(when ?? '') && !(group ?? '').startsWith('navigation'));
+
+        expect(overflowEntries).toEqual([]);
+    });
+
+    it('offers the former overflow actions from a More Actions title button', () => {
+        expect(menus['view/title']).toContainEqual(expect.objectContaining({ submenu: 'gitTreeCompare.moreActions', when: 'view == gitTreeCompare' }));
+        const moreActionCommands = menus['gitTreeCompare.moreActions'].map(({ command, submenu }) => command ?? submenu);
+
+        expect(moreActionCommands).toEqual(expect.arrayContaining([
+            'gitTreeCompare.compareGitHubPullRequest', 'gitTreeCompare.changeBase', 'gitTreeCompare.searchChanges',
+            'gitTreeCompare.switchToFullDiff', 'gitTreeCompare.showCheckboxes', 'gitTreeCompare.viewAndSort',
+        ]));
+    });
+});
+
 describe('package.json when clauses', () => {
     it('has no when clause that reads config.*', () => {
         expect(whenClauses.filter((clause) => clause.includes('config.'))).toEqual([]);

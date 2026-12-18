@@ -295,6 +295,11 @@
             {
                 "id": "gitTreeCompare.viewAndSort",
                 "label": "View & Sort"
+            },
+            {
+                "id": "gitTreeCompare.moreActions",
+                "label": "More Actions",
+                "icon": "$(ellipsis)"
             }
         ],
         "menus": {
@@ -349,74 +354,14 @@
                     "group": "navigation@1"
                 },
                 {
-                    "command": "gitTreeCompare.changeWorktree",
-                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes && gitTreeCompare.hasWorktrees",
-                    "group": "1_state"
-                },
-                {
-                    "command": "gitTreeCompare.changeRepository",
-                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes && gitOpenRepositoryCount != 1",
-                    "group": "1_state"
-                },
-                {
                     "command": "gitTreeCompare.changeRepository",
                     "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes && gitOpenRepositoryCount != 1",
                     "group": "navigation@2"
                 },
                 {
-                    "command": "gitTreeCompare.changeBase",
-                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
-                    "group": "1_state"
-                },
-                {
-                    "command": "gitTreeCompare.compareGitHubPullRequest",
-                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
-                    "group": "1_state"
-                },
-                {
-                    "command": "gitTreeCompare.openAllChanges",
-                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
-                    "group": "2_files"
-                },
-                {
-                    "command": "gitTreeCompare.openChangedFiles",
-                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
-                    "group": "2_files"
-                },
-                {
-                    "command": "gitTreeCompare.discardAllChanges",
-                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
-                    "group": "2_files"
-                },
-                {
-                    "command": "gitTreeCompare.refreshAll",
-                    "when": "view == gitTreeCompare",
-                    "group": "1_state"
-                },
-                {
                     "command": "gitTreeCompare.refreshAll",
                     "when": "view == gitTreeCompare",
                     "group": "navigation@3"
-                },
-                {
-                    "command": "gitTreeCompare.switchToFullDiff",
-                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.diffMode == merge",
-                    "group": "3_options"
-                },
-                {
-                    "command": "gitTreeCompare.switchToMergeDiff",
-                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.diffMode == full",
-                    "group": "3_options"
-                },
-                {
-                    "command": "gitTreeCompare.showCheckboxes",
-                    "when": "view == gitTreeCompare && !gitTreeCompare.cfg.gitTreeCompare.showCheckboxes",
-                    "group": "3_options"
-                },
-                {
-                    "command": "gitTreeCompare.hideCheckboxes",
-                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.showCheckboxes",
-                    "group": "3_options"
                 },
                 {
                     "command": "gitTreeCompare.hideCheckedInTree",
@@ -439,11 +384,6 @@
                     "group": "navigation@1"
                 },
                 {
-                    "command": "gitTreeCompare.searchChanges",
-                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
-                    "group": "2_files"
-                },
-                {
                     "command": "gitTreeCompare.filterFiles",
                     "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
                     "group": "navigation@4"
@@ -459,11 +399,6 @@
                     "group": "navigation@6"
                 },
                 {
-                    "submenu": "gitTreeCompare.viewAndSort",
-                    "when": "view == gitTreeCompare",
-                    "group": "0_view_and_sort"
-                },
-                {
                     "command": "gitTreeCompare.commits.selectAll",
                     "when": "view == gitTreeCompareCommits",
                     "group": "navigation@1"
@@ -477,6 +412,11 @@
                     "command": "gitTreeCompare.commits.refresh",
                     "when": "view == gitTreeCompareCommits",
                     "group": "navigation@3"
+                },
+                {
+                    "submenu": "gitTreeCompare.moreActions",
+                    "when": "view == gitTreeCompare",
+                    "group": "navigation@99"
                 }
             ],
             "view/item/context": [
@@ -611,6 +551,78 @@
                     "command": "gitTreeCompare.openChangesWithDifftool",
                     "when": "view == gitTreeCompare && viewItem == file && gitTreeCompare.cfg.gitTreeCompare.openChangesWithDifftool",
                     "group": "1_open"
+                }
+            ],
+            "gitTreeCompare.moreActions": [
+                {
+                    "command": "gitTreeCompare.changeWorktree",
+                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes && gitTreeCompare.hasWorktrees",
+                    "group": "1_state"
+                },
+                {
+                    "command": "gitTreeCompare.changeRepository",
+                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes && gitOpenRepositoryCount != 1",
+                    "group": "1_state"
+                },
+                {
+                    "command": "gitTreeCompare.changeBase",
+                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
+                    "group": "1_state"
+                },
+                {
+                    "command": "gitTreeCompare.compareGitHubPullRequest",
+                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
+                    "group": "1_state"
+                },
+                {
+                    "command": "gitTreeCompare.openAllChanges",
+                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
+                    "group": "2_files"
+                },
+                {
+                    "command": "gitTreeCompare.openChangedFiles",
+                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
+                    "group": "2_files"
+                },
+                {
+                    "command": "gitTreeCompare.discardAllChanges",
+                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
+                    "group": "2_files"
+                },
+                {
+                    "command": "gitTreeCompare.refreshAll",
+                    "when": "view == gitTreeCompare",
+                    "group": "1_state"
+                },
+                {
+                    "command": "gitTreeCompare.switchToFullDiff",
+                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.diffMode == merge",
+                    "group": "3_options"
+                },
+                {
+                    "command": "gitTreeCompare.switchToMergeDiff",
+                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.diffMode == full",
+                    "group": "3_options"
+                },
+                {
+                    "command": "gitTreeCompare.showCheckboxes",
+                    "when": "view == gitTreeCompare && !gitTreeCompare.cfg.gitTreeCompare.showCheckboxes",
+                    "group": "3_options"
+                },
+                {
+                    "command": "gitTreeCompare.hideCheckboxes",
+                    "when": "view == gitTreeCompare && gitTreeCompare.cfg.gitTreeCompare.showCheckboxes",
+                    "group": "3_options"
+                },
+                {
+                    "command": "gitTreeCompare.searchChanges",
+                    "when": "view == gitTreeCompare && !gitTreeCompare.showRepositoryNodes",
+                    "group": "2_files"
+                },
+                {
+                    "submenu": "gitTreeCompare.viewAndSort",
+                    "when": "view == gitTreeCompare",
+                    "group": "0_view_and_sort"
                 }
             ]
         },
