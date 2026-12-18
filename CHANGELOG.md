@@ -7,6 +7,7 @@ First release of the RSCode fork, based on upstream 1.21.0 plus its unreleased c
 * New "GTC" initials icon in place of the Christmas tree
 * Upgrade `jschardet` to 4.x (0BSD licence)
 * Add an Expand All button beside Collapse All
+* Checking or unchecking a collapsed folder applies to every file in it, so Hide Checked Files removes it straight away
 * Remove Compare GitHub Pull Request and its `@octokit/rest` dependency; compare against a remote branch with Change Base instead
 
 ## Unreleased

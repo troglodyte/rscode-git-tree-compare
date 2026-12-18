@@ -11,6 +11,7 @@ import { TreeDataProvider, TreeItem, TreeItemCollapsibleState,
 import { NAMESPACE } from './constants'
 import { needsOpenAllConfirmation } from './openAll';
 import { DEFAULT_FOLDER_EXPANSION, FolderExpansion, folderItemOverride, forceFolders } from './folderExpansion';
+import { filePathsUnderFolder } from './checkboxPropagation';
 import { Repository, Git } from './git/git'
 import { Ref, RefType } from './git/api/git'
 import { anyEvent, filterEvent, eventToPromise } from './git/util'
@@ -1698,10 +1699,14 @@ export class GitTreeCompareProvider implements TreeDataProvider<Element>, Dispos
                 if (!comparison) {
                     continue;
                 }
-                comparison.checkboxStates.set(element.dstAbsPath, {
-                    state: state,
-                    timestamp: Date.now()
-                });
+                const timestamp = Date.now();
+                comparison.checkboxStates.set(element.dstAbsPath, { state, timestamp });
+                if (element instanceof FolderElement) {
+                    const filesByFolder = element.useFilesOutsideTreeRoot ? comparison.filesOutsideTreeRoot : comparison.filesInsideTreeRoot;
+                    for (const filePath of filePathsUnderFolder(filesByFolder, element.dstAbsPath, path.sep)) {
+                        comparison.checkboxStates.set(filePath, { state, timestamp });
+                    }
+                }
             }
         }
         if (this.hideCheckedFiles) {
